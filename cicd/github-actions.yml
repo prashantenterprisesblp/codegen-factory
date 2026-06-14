@@ -1,0 +1,26 @@
+# CI template — the /factory flow copies this to .github/workflows/ci.yml on first run.
+# It runs the SAME `node scripts/verify.mjs` the agent and the Stop hook run.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node (orchestrator runtime for verify.mjs)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # --- Add your target-stack toolchain setup here if not Node ---
+      # Python:  uses: actions/setup-python@v5  with: { python-version: "3.12" }
+      # Java:    uses: actions/setup-java@v4     with: { distribution: temurin, java-version: "21" }
+
+      - name: Verify (lint + typecheck + build + test)
+        run: node scripts/verify.mjs

@@ -1,0 +1,14 @@
+{
+  "name": "Python",
+  "runtimeCheck": "python --version",
+  "commands": {
+    "install":   "pip install -e .[dev] || pip install -r requirements.txt",
+    "lint":      "ruff check .",
+    "typecheck": "mypy .",
+    "build":     "python -m build",
+    "test":      "pytest -q",
+    "format":    "ruff format",
+    "start":     "python -m app"
+  },
+  "verifySequence": ["install", "lint", "typecheck", "test"]
+}

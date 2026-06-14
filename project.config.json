@@ -1,0 +1,38 @@
+{
+  "$schema": "./config/CONFIG.md",
+  "project": {
+    "name": "my-app",
+    "description": "One-line description of what we are building."
+  },
+
+  "inputs": {
+    "mode": "lld",
+    "hld": "docs/hld",
+    "lld": "docs/lld",
+    "epics": "docs/epics"
+  },
+
+  "stack": {
+    "source": "none",
+    "target": "node-ts"
+  },
+
+  "git": {
+    "enabled": true,
+    "branchPrefix": "feature/",
+    "remote": ""
+  },
+
+  "cicd": {
+    "provider": "github-actions"
+  },
+
+  "deploy": {
+    "target": "docker-compose",
+    "healthcheck": "http://localhost:3000/health"
+  },
+
+  "autonomy": "gated",
+
+  "guardrails": "config/guardrails.json"
+}

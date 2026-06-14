@@ -1,0 +1,14 @@
+{
+  "name": "Java + Maven",
+  "runtimeCheck": "mvn --version",
+  "commands": {
+    "install":   "mvn -q -DskipTests install",
+    "lint":      "mvn -q checkstyle:check",
+    "typecheck": "mvn -q compile",
+    "build":     "mvn -q -DskipTests package",
+    "test":      "mvn -q test",
+    "format":    "mvn -q spotless:apply",
+    "start":     "mvn -q spring-boot:run"
+  },
+  "verifySequence": ["typecheck", "lint", "build", "test"]
+}

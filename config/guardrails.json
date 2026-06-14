@@ -1,0 +1,29 @@
+{
+  "protectedPaths": [
+    "docs/**",
+    "config/**",
+    ".claude/**",
+    "cicd/**",
+    "scripts/**",
+    "workflows/**",
+    "**/package-lock.json",
+    "**/pnpm-lock.yaml",
+    "**/poetry.lock",
+    ".env",
+    ".env.*",
+    "**/*.pem",
+    "**/*.key"
+  ],
+  "deniedCommandPatterns": [
+    "rm -rf /",
+    "git push --force",
+    "git push -f",
+    "curl * | sh",
+    "DROP TABLE",
+    ":(){ :|:& };:"
+  ],
+  "requireVerifyOnStop": true,
+  "requireReviewBeforeCommit": true,
+  "maxChangedFilesPerModule": 60,
+  "note": "PROTECTED PATHS block Edit/Write via the PreToolUse hook. The agent can only write application source/test code, never the factory's own config/guardrails/docs. Loosen this list deliberately if you need the agent to scaffold config too."
+}

@@ -1,0 +1,21 @@
+# Local deploy target. `node scripts/deploy-local.mjs` runs `docker compose -f this up`.
+# Adjust the build context / ports / services to your generated app.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile        # the generated app should provide this
+    ports:
+      - "3000:3000"                 # match deploy.healthcheck in project.config.json
+    environment:
+      - NODE_ENV=development
+    # depends_on: [db]
+
+  # Example datastore — uncomment/adjust if the app needs one.
+  # db:
+  #   image: postgres:16
+  #   environment:
+  #     POSTGRES_PASSWORD: dev
+  #     POSTGRES_DB: app
+  #   ports:
+  #     - "5432:5432"
